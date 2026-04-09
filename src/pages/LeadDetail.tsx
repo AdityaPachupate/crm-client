@@ -10,7 +10,8 @@ import { maskPhone, relativeDate, formatCurrency, todayStr } from '@/lib/helpers
 import { Edit, CheckCircle, Pill, Phone, Globe, FileText, Calendar } from 'lucide-react';
 import { LeadStatus } from '@/types';
 
-const LEADS_API_URL = 'https://medicalcrm-api.onrender.com/api/leads';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://medicalcrm-api.onrender.com').replace(/\/$/, '');
+const LEADS_API_URL = `${API_BASE_URL}/api/leads`;
 
 type FollowUpDto = {
   id: string;
