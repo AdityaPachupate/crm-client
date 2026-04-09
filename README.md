@@ -33,25 +33,18 @@ npm run dev
 npm run build
 ```
 
-## Deploy on Render
-
-This repo includes `render.yaml` for static hosting.
-
-### Option 1: Blueprint Deploy (recommended)
+## Deploy on Vercel
 
 1. Push repository to GitHub.
-2. In Render, click **New +** -> **Blueprint**.
-3. Select this repository.
-4. Render auto-detects `render.yaml` and creates the static service.
-5. Add environment variable in Render service settings:
+2. In Vercel, click **Add New** -> **Project**.
+3. Import this repository.
+4. Vercel auto-detects Vite settings.
+5. In **Project Settings** -> **Environment Variables**, add:
    - `VITE_API_BASE_URL=https://medicalcrm-api.onrender.com`
 6. Deploy.
 
-### Option 2: Manual Static Site
+### Vercel Build Settings (if prompted)
 
-Use these settings:
-- **Build Command:** `npm ci && npm run build`
-- **Publish Directory:** `dist`
-
-Add SPA rewrite so routes work on refresh:
-- `/*` -> `/index.html`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
